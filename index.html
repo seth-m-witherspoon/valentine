@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Aliciona ❤️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        text-align: center;
+        color: white;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        margin-top: 20px;
+        font-size: 2.5em;
+        text-shadow: 2px 2px 8px #ff4d6d;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        background-color: #ff4d6d;
+        color: white;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.2s;
+    }
+
+    button:hover { transform: scale(1.1); }
+
+    #letter, #gameSection, #valentineSection {
+        display: none;
+        margin-top: 20px;
+    }
+
+    #gameArea {
+        position: relative;
+        width: 100%;
+        max-width: 600px;
+        height: 300px;
+        margin: 20px auto;
+        overflow: hidden;
+        border: 3px solid white;
+        border-radius: 15px;
+        background: rgba(255,255,255,0.1);
+    }
+
+    .heart {
+        position: absolute;
+        font-size: 24px;
+    }
+
+    #player {
+        position: absolute;
+        bottom: 10px;
+        width: 30px;
+        height: 50px;
+    }
+
+    .hair { width: 30px; height: 15px; background: gold; }
+    .face { width: 30px; height: 15px; background: #ffe0bd; }
+    .dress { width: 30px; height: 20px; background: #ff4d6d; }
+
+    #score { font-size: 20px; }
+
+    #yesBtn {
+        font-size: 26px;
+        padding: 15px 40px;
+        background-color: #ff1e4d;
+        border-radius: 40px;
+    }
+
+    #buttonArea {
+        position: relative;
+        width: 400px;
+        height: 150px;
+        margin: 20px auto;
+    }
+
+    #noBtn {
+        position: absolute;
+        background-color: gray;
+    }
+
+    .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 105, 180, 0.95);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        z-index: 1000;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .overlay h2 {
+        font-size: 3em;
+        animation: pop 1s ease infinite alternate;
+    }
+
+    .smallText {
+        font-size: 1.2em;
+        margin-top: 10px;
+    }
+
+    .tinyDisclaimer {
+        font-size: 0.9em;
+        margin-top: 5px;
+        opacity: 0.8;
+    }
+
+    @keyframes pop {
+        from { transform: scale(1); }
+        to { transform: scale(1.1); }
+    }
+
+    .sparkle {
+        position: absolute;
+        font-size: 20px;
+        animation: sparkleFall linear forwards;
+    }
+
+    @keyframes sparkleFall {
+        to { transform: translateY(100vh); opacity: 0; }
+    }
+</style>
+</head>
+<body>
+
+<h1>💖 Happy Valentine's Day, Aliciona 💖</h1>
+
+<p>Warning: Extreme corniness ahead.</p>
+
+<button onclick="showLetter()">Open At Your Own Risk 😏</button>
+
+<div id="letter">
+    <p>
+        I'd like to buy you chocolates… but they aren’t as sweet as you.<br>
+        I'd like to buy you flowers… but they wilt compared to you.<br>
+        Plus you're super far away... so I made you a website. Because nothing says romance like HTML.<br><br>
+        You are my favorite notification, my couch potato company, and I hope you enjoy your little present!
+    </p>
+    <button onclick="startGame()">Start Your Very Important Mission 💘</button>
+</div>
+
+<div id="gameSection">
+    <p><strong>HOW TO PLAY:</strong> Use ⬅️ and ➡️ arrow keys to move.</p>
+    <p>Catch 10 hearts to unlock your surprise!</p>
+    <div id="score">Love Points: 0</div>
+
+    <div id="gameArea">
+        <div id="player">
+            <div class="hair"></div>
+            <div class="face"></div>
+            <div class="dress"></div>
+        </div>
+    </div>
+</div>
+
+<div id="celebration" class="overlay">
+    <h2>🎉 Congratulations! 🎉</h2>
+    <h2>Best gamer wife EVER! 💖</h2>
+</div>
+
+<div id="valentineSection">
+    <h2>Will you be my valentine?</h2>
+    <div id="buttonArea">
+        <button id="yesBtn" onclick="yesClicked()">YES 💖</button>
+        <button id="noBtn">No 😏</button>
+    </div>
+</div>
+
+<div id="yesOverlay" class="overlay">
+    <h2>Yay! I knew you loved me! 💖</h2>
+    <div class="smallText">
+        You will now be redirected to your gift...
+        <div class="tinyDisclaimer">
+            (available funds may vary, see husband for details)
+        </div>
+        <br>
+        Redirecting in <span id="countdown">10</span> seconds...
+    </div>
+</div>
+
+<script>
+function scrollToBottom() {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+}
+
+let score = 0;
+let player = document.getElementById("player");
+let gameArea = document.getElementById("gameArea");
+let playerPosition = 260;
+let heartInterval, gameInterval;
+
+player.style.left = playerPosition + "px";
+
+function showLetter() {
+    document.getElementById("letter").style.display = "block";
+    scrollToBottom();
+}
+
+function startGame() {
+    document.getElementById("gameSection").style.display = "block";
+    heartInterval = setInterval(createHeart, 1200);
+    gameInterval = setInterval(updateGame, 20);
+    scrollToBottom();
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowLeft") playerPosition -= 20;
+    if (event.key === "ArrowRight") playerPosition += 20;
+    if (playerPosition < 0) playerPosition = 0;
+    if (playerPosition > 570) playerPosition = 570;
+    player.style.left = playerPosition + "px";
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 570 + "px";
+    heart.style.top = "0px";
+    gameArea.appendChild(heart);
+}
+
+function updateGame() {
+    const hearts = document.querySelectorAll(".heart");
+
+    hearts.forEach((heart) => {
+        let top = parseInt(heart.style.top);
+        heart.style.top = top + 2 + "px";
+
+        if (top > 260) heart.remove();
+
+        let heartLeft = parseInt(heart.style.left);
+
+        if (top > 230 &&
+            heartLeft > playerPosition - 20 &&
+            heartLeft < playerPosition + 30) {
+
+            heart.remove();
+            score++;
+            document.getElementById("score").innerText = "Love Points: " + score;
+
+            if (score >= 10) {
+                clearInterval(heartInterval);
+                clearInterval(gameInterval);
+                launchCelebration();
+            }
+        }
+    });
+}
+
+function launchCelebration() {
+    const celebration = document.getElementById("celebration");
+    celebration.style.display = "flex";
+    scrollToBottom();
+
+    for (let i = 0; i < 40; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+        sparkle.innerHTML = "✨";
+        sparkle.style.left = Math.random() * window.innerWidth + "px";
+        sparkle.style.top = "-20px";
+        sparkle.style.animationDuration = (2 + Math.random() * 2) + "s";
+        celebration.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 4000);
+    }
+
+    setTimeout(() => {
+        celebration.style.display = "none";
+        document.getElementById("valentineSection").style.display = "block";
+        scrollToBottom();
+    }, 3500);
+}
+
+/* Contained runaway button */
+const noBtn = document.getElementById("noBtn");
+const buttonArea = document.getElementById("buttonArea");
+
+noBtn.style.left = "220px";
+noBtn.style.top = "60px";
+
+buttonArea.addEventListener("mousemove", function(e) {
+    const rect = noBtn.getBoundingClientRect();
+    const areaRect = buttonArea.getBoundingClientRect();
+
+    const distance = Math.hypot(
+        e.clientX - (rect.left + rect.width/2),
+        e.clientY - (rect.top + rect.height/2)
+    );
+
+    if (distance < 100) {
+        let newLeft = Math.random() * (areaRect.width - rect.width);
+        let newTop = Math.random() * (areaRect.height - rect.height);
+        noBtn.style.left = newLeft + "px";
+        noBtn.style.top = newTop + "px";
+    }
+});
+
+function yesClicked() {
+    const overlay = document.getElementById("yesOverlay");
+    overlay.style.display = "flex";
+    scrollToBottom();
+
+    let timeLeft = 10;
+    const countdown = document.getElementById("countdown");
+
+    const timer = setInterval(() => {
+        timeLeft--;
+        countdown.textContent = timeLeft;
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            window.location.href = "https://www.victoriassecret.com/";
+        }
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
